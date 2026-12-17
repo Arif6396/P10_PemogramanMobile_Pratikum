@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:permission_handler/permission_handler.dart';
 
 /// Hasil pemeriksaan izin akses perangkat.
@@ -6,6 +7,7 @@ enum StatusIzin { diizinkan, ditolak, ditolakPermanen }
 /// Meminta izin kamera. Dipanggil hanya saat pengguna
 /// benar-benar memilih mengambil foto dari kamera.
 Future<StatusIzin> mintaIzinKamera() async {
+  if (kIsWeb) return StatusIzin.diizinkan;
   final status = await Permission.camera.request();
   return _petakanStatus(status);
 }
@@ -13,6 +15,7 @@ Future<StatusIzin> mintaIzinKamera() async {
 /// Meminta izin galeri/foto. Dipanggil hanya saat pengguna
 /// benar-benar memilih foto dari galeri.
 Future<StatusIzin> mintaIzinGaleri() async {
+  if (kIsWeb) return StatusIzin.diizinkan;
   final status = await Permission.photos.request();
   return _petakanStatus(status);
 }
