@@ -132,7 +132,7 @@ class _KameraPreviewScreenState extends State<KameraPreviewScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Kamera Langsung'),
+        title: const Text('Kamera Langsung (6396)'),
         backgroundColor: Colors.deepPurple,
         foregroundColor: Colors.white,
       ),

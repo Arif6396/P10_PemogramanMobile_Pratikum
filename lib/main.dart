@@ -1,3 +1,7 @@
+// Nama  : Arif Wibowo Pangestu
+// NIM   : 25.11.6396
+// Kelas : IF03
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/dokumentasi_provider.dart';
@@ -14,7 +18,7 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => DokumentasiProvider(),
       child: MaterialApp(
-        title: 'Dokumentasi Lapangan',
+        title: 'Dokumentasi Lapangan - 6396',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
