@@ -9,9 +9,11 @@ import '../services/kamera_service.dart';
 class DokumentasiProvider extends ChangeNotifier {
   DokumentasiProvider({KameraService? kameraService})
     : _kameraService = kameraService ?? KameraService();
+
   final KameraService _kameraService;
   final List<FotoDokumentasi> _daftarFoto = [];
   bool _sedangMemuat = false;
+
   List<FotoDokumentasi> get daftarFoto => List.unmodifiable(_daftarFoto);
   bool get sedangMemuat => _sedangMemuat;
   bool get kosong => _daftarFoto.isEmpty;
@@ -35,12 +37,17 @@ class DokumentasiProvider extends ChangeNotifier {
       final pathFoto = await ambilFoto();
       if (pathFoto == null) return false; // pengguna membatalkan
       _daftarFoto.insert(0, FotoDokumentasi.dariPath(pathFoto));
-
       return true;
     } finally {
       _sedangMemuat = false;
       notifyListeners();
     }
+  }
+
+  /// Menambahkan objek [FotoDokumentasi] secara langsung (Latihan 4).
+  void tambahFoto(FotoDokumentasi foto) {
+    _daftarFoto.insert(0, foto);
+    notifyListeners();
   }
 
   /// Menghapus foto dengan [id] tertentu dari galeri.
@@ -49,7 +56,13 @@ class DokumentasiProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Mengganti judul foto dengan [id] tertentu.
+  /// Menghapus banyak foto sekaligus berdasarkan kumpulan [ids] (Latihan 2).
+  void hapusBanyak(Set<String> ids) {
+    _daftarFoto.removeWhere((foto) => ids.contains(foto.id));
+    notifyListeners();
+  }
+
+  /// Mengganti judul foto dengan [id] tertentu (Latihan 1).
   void ubahJudul(String id, String judulBaru) {
     final indeks = _daftarFoto.indexWhere((foto) => foto.id == id);
     if (indeks == -1) return;
